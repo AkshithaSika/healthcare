@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e8f4f8;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: #1a73e8;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .navbar li {
+            margin-left: 20px;
+            position: relative;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .navbar a:hover {
+            background-color: #ffdd57;
+            color: #1a73e8;
+        }
+        .navbar a:after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #ffdd57;
+            transition: width .3s;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -5px;
+        }
+        .navbar a:hover:after {
+            width: 100%;
+        }
+        .hero {
+            background: linear-gradient(to bottom, rgba(26, 115, 232, 0.8), rgba(26, 115, 232, 0.8)), url('https://images.unsplash.com/photo-1516762689617-f34c9b4c59a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero h2 {
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .hero button {
+            background-color: #ffdd57;
+            color: #1a73e8;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+        .hero button:hover {
+            background-color: #ffa500;
+            color: white;
+            transform: scale(1.05);
+        }
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 60px 20px;
+            background-color: #ffffff;
+            text-align: center;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .feature-box {
+            max-width: 300px;
+            transition: transform 0.3s;
+        }
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+        .feature-box h2 {
+            color: #1a73e8;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .feature-box p {
+            line-height: 1.6;
+            color: #555;
+        }
+        .welcome-section {
+            background-color: #ffffff;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+        .welcome-content {
+            width: 70%; /* Adjusted for better responsiveness */
+            margin-right: 20px;
+            padding: 20px;
+            border: white;
+            border-radius: 10px;
+            text-align: justify;
+        }
+        .learn-more-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #1a73e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .learn-more-btn:hover {
+            background-color: #ffdd57;
+            color: #1a73e8;
+            transform: scale(1.05);
+        }
+        .welcome-content h2 {
+            color: rgba(0, 0, 0, 0.474);
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .welcome-content p {
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.764);
+        }
+        .doctor-image img {
+            max-width: 80%;
+            border-radius: 10px;
+        }
+        .footer {
+            background-color: #1a73e8;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .footer .social-icons {
+            display: flex;
+        }
+        .footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+        .footer .social-icons a:hover {
+            color: #ffdd57;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .footer .copy {
+            flex: 1;
+            text-align: left;
+        }
+        .footer .privacy {
+            flex: 1;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Healthcare Chatbot</div>
+        <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Register</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </div>
+    <div class="hero">
+        <h2>LET'S MAKE YOUR LIFE HAPPIER AND HEALTHIER</h2>
+        <h1>A Happy & Healthy Living</h1>
+    </div>
+    <div class="features">
+        <div class="feature-box">
+            <h2><i class="fas fa-clock"></i> 24/7 Support</h2>
+            <p>Our chatbot is available around the clock to assist you with any health-related queries.</p>
+        </div>
+        <div class="feature-box">
+            <h2><i class="fas fa-user-md"></i> Healthcare Advice</h2>
+            <p>Get healthcare advice to cure the disease.</p>
+        </div>
+        <div class="feature-box">
+            <h2><i class="fas fa-mobile-alt"></i> Easy Access</h2>
+            <p>Access our services from anywhere at any time using your preferred device.</p>
+        </div>
+    </div>
+    <div class="welcome-section">
+        <div class="welcome-content">
+            <h2>Welcome to HealthCare Chatbot</h2>
+            <p>Our healthcare chatbot is here to assist you with all your health-related queries. We provide 24/7 support, expert advice, and easy access to healthcare services from the comfort of your home. Stay healthy and happy with our reliable and convenient healthcare solutions.</p>
+            <a href="#" class="learn-more-btn">Learn More</a>
+        </div>
+        <div class="doctor-image">
+            <img src="doctorbot.jpg" alt="Doctor Image">
+        </div>
+    </div>
+    <div class="footer">
+        <div class="copy">&copy; 2024 Healthcare Chatbot. All rights reserved.</div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <div class="privacy">
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="terms.html">Terms of Service</a>
+        </div>
+    </div>
+</body>
+</html>
